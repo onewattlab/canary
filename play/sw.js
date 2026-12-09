@@ -1,0 +1,42 @@
+// Cave Dive offline support (made by tools/build_site.py)
+const CACHE = 'cave-dive-bd5b35765f';
+const FILES = ["./", "assets/backwall.png", "assets/index-eMIA78ri.js", "assets/tiles.json", "assets/tiles.png", "assets/web-L8aD0PCF.js", "assets/web-MBeNTum1.js", "assets/web-yPWzofe6.js", "icon-192.png", "icon-512.png", "index.html", "manifest.webmanifest"];
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(caches.keys()
+    .then((keys) => Promise.all(keys.filter((k) => k.startsWith('cave-dive-') && k !== CACHE).map((k) => caches.delete(k))))
+    .then(() => self.clients.claim()));
+});
+
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  const page = req.mode === 'navigate' || req.destination === 'document';
+  e.respondWith(page ? fresh(req) : saved(req));
+});
+
+// the page: the network first (giving up after 4s on a weak signal), then the saved copy
+async function fresh(req) {
+  const cache = await caches.open(CACHE);
+  try {
+    const res = await Promise.race([fetch(req), new Promise((_, no) => setTimeout(no, 4000))]);
+    if (res.ok) cache.put('./', res.clone());
+    return res;
+  } catch (err) {
+    return (await cache.match('./')) || (await cache.match('index.html')) || Response.error();
+  }
+}
+
+// everything else: the saved copy, or fetch it (and keep it)
+async function saved(req) {
+  const cache = await caches.open(CACHE);
+  const hit = await cache.match(req, { ignoreSearch: true });
+  if (hit) return hit;
+  const res = await fetch(req);
+  if (res.ok) cache.put(req, res.clone());
+  return res;
+}
