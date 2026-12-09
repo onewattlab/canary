@@ -1,4 +1,4 @@
-/* Cave Dive website: Songbird's OneWattLab stylesheet, re-coloured for lantern light. */
+/* Canary website: Songbird's OneWattLab stylesheet, re-coloured for lantern light. */
 @font-face {
   font-family: "Urbanist";
   src: url("fonts/urbanist.woff2") format("woff2");
@@ -194,7 +194,7 @@ footer .small { font-size: 13px; opacity: 0.8; flex-basis: 100%; }
   .button { transition: none; }
 }
 
-/* Cave Dive extras */
+/* Canary extras */
 .pixel { image-rendering: pixelated; image-rendering: crisp-edges; }
 .hero-icon.square { border-radius: 22%; }
 .logo { width: min(340px, 80%); margin: 0 0 18px; }

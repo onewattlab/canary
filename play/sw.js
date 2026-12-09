@@ -1,6 +1,6 @@
-// Cave Dive offline support (made by tools/build_site.py)
-const CACHE = 'cave-dive-84c864916b';
-const FILES = ["./", "assets/backwall.png", "assets/index-CtryaKfN.js", "assets/tiles.json", "assets/tiles.png", "assets/web-BI7yhtpb.js", "assets/web-ryq0sq4p.js", "assets/web-sBlDtcnL.js", "icon-192.png", "icon-512.png", "index.html", "manifest.webmanifest"];
+// Canary offline support (made by tools/build_site.py)
+const CACHE = 'canary-af06e78735';
+const FILES = ["./", "assets/backwall.png", "assets/index-7_ZoGM19.js", "assets/tiles.json", "assets/tiles.png", "assets/web-Bw0grJlL.js", "assets/web-CYdyS3TT.js", "assets/web-CjPt-g3B.js", "icon-192.png", "icon-512.png", "index.html", "manifest.webmanifest"];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -8,7 +8,7 @@ self.addEventListener('install', (e) => {
 
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys()
-    .then((keys) => Promise.all(keys.filter((k) => k.startsWith('cave-dive-') && k !== CACHE).map((k) => caches.delete(k))))
+    .then((keys) => Promise.all(keys.filter((k) => (k.startsWith('canary-') || k.startsWith('cave-dive-')) && k !== CACHE).map((k) => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
