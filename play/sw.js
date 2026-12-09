@@ -1,6 +1,6 @@
 // Cave Dive offline support (made by tools/build_site.py)
-const CACHE = 'cave-dive-bd5b35765f';
-const FILES = ["./", "assets/backwall.png", "assets/index-eMIA78ri.js", "assets/tiles.json", "assets/tiles.png", "assets/web-L8aD0PCF.js", "assets/web-MBeNTum1.js", "assets/web-yPWzofe6.js", "icon-192.png", "icon-512.png", "index.html", "manifest.webmanifest"];
+const CACHE = 'cave-dive-84c864916b';
+const FILES = ["./", "assets/backwall.png", "assets/index-CtryaKfN.js", "assets/tiles.json", "assets/tiles.png", "assets/web-BI7yhtpb.js", "assets/web-ryq0sq4p.js", "assets/web-sBlDtcnL.js", "icon-192.png", "icon-512.png", "index.html", "manifest.webmanifest"];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
