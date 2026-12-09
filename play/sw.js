@@ -1,6 +1,6 @@
 // Canary offline support (made by tools/build_site.py)
-const CACHE = 'canary-af06e78735';
-const FILES = ["./", "assets/backwall.png", "assets/index-7_ZoGM19.js", "assets/tiles.json", "assets/tiles.png", "assets/web-Bw0grJlL.js", "assets/web-CYdyS3TT.js", "assets/web-CjPt-g3B.js", "icon-192.png", "icon-512.png", "index.html", "manifest.webmanifest"];
+const CACHE = 'canary-f02af8b2eb';
+const FILES = ["./", "assets/backwall.png", "assets/index-o97gTv5P.js", "assets/tiles.json", "assets/tiles.png", "assets/web-DwSD-WFw.js", "assets/web-DzDBdVfg.js", "assets/web-dYUYkkKY.js", "icon-192.png", "icon-512.png", "index.html", "manifest.webmanifest"];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
